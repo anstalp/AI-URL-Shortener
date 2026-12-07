@@ -8,11 +8,11 @@ import org.hibernate.validator.constraints.URL;
 import java.time.LocalDateTime;
 
 @Entity // Indicates that this is a database
-@Data //Lombok: Automatic Getters, Setters & Constructors
+@Data // Automatic Getters, Setters, Constructors
 public class UrlMapping {
 
     @Id // Primary Key
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-increment (1, 2, 3...)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) 
     private Long id;
 
     @Column(nullable = false)
