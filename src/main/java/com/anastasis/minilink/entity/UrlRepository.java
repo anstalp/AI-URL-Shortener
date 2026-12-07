@@ -5,11 +5,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
-// Το JpaRepository μας δίνει έτοιμες μεθόδους όπως save(), findAll(), deleteById()
+// I use JpaRepository for save(), findAll(), deleteById() 
 public interface UrlRepository extends JpaRepository<UrlMapping, Long> {
 
-    // Custom μέθοδος: "Βρες μου το UrlMapping αν σου δώσω το shortCode"
-    // Η SQL γράφεται αυτόματα στο παρασκήνιο
+    // Find UrlMapping from shortCode
     Optional<UrlMapping> findByShortCode(String shortCode);
 
     List<UrlMapping> getAllByClickCount(int clickCount);
