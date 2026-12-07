@@ -47,10 +47,10 @@ public class UrlService {
             url.setOriginalUrl(originalUrl);
 
             try {
-                // ΣΧΕΔΙΟ Α: Ζητάμε λέξη από το AI
+                // First I try from the AI alias
                 url.setShortCode(aiService.generateAlias(originalUrl));
             } catch (Exception e) {
-                // ΣΧΕΔΙΟ Β: Το AI απέτυχε, βάζουμε τυχαία γράμματα
+                // Else, I use the random alias
                 url.setShortCode(generateShortCode());
             }
 
