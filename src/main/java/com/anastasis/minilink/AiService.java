@@ -40,11 +40,11 @@ public class AiService {
         );
 
 
-        // Στέλνουμε το αίτημα στο ίντερνετ με την "αλυσίδα" του RestClient, ακολουθώντας το documentation!
+        // Send a POST request to the Gemini API using Spring's RestClient
         String response = restClient.post()
-                .uri("/v1beta/models/gemini-3.5-flash:generateContent") // Το σωστό μοντέλο, χωρίς το key στο link!
-                .header("x-goog-api-key", apiKey) // Το κλειδί μπαίνει κρυφά στα Headers
-                .header("Content-Type", "application/json") // Λέμε στη Google ότι της στέλνουμε JSON
+                .uri("/v1beta/models/gemini-3.5-flash:generateContent") 
+                .header("x-goog-api-key", apiKey) // api key to headers
+                .header("Content-Type", "application/json") // type is json
                 .body(requestBody)
                 .retrieve()
                 .body(String.class);
